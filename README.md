@@ -35,6 +35,11 @@ Unknown `-opt` flags are rejected. `--help` lists keys, `--version` prints the v
 
 Closing a tab refuses dirty buffers. Closing the last tab resets to a fresh unnamed buffer.
 
+Mouse drag selects text: press sets the anchor, moving with the button held
+extends the highlight live, release keeps it for copy/cut/paste, and a plain
+click clears it. Dragging above or below the text scrolls one row per motion
+event.
+
 ## Tabs, palette, explorer
 
 Tabs live in the top row. Switching tabs keeps one shared cursor and clears
@@ -121,7 +126,11 @@ default keys; the palette shows your live keys.
   invalid bytes degrade to single cells instead of corrupting text.
   Completion matches ASCII words only. Needs a UTF-8 locale (falls back to
   `C.UTF-8` / `C.utf8` when the environment does not set one) and an
-  xterm-compatible terminal for mouse and focus tracking.
+  xterm-compatible terminal for mouse and focus tracking. Drag needs button
+  motion plus SGR extended reporting; sulf enables both itself, so live
+  selection works even when the terminfo entry lacks the extended mouse
+  capability (seen on some `xterm-256color` installs). Terminals that report
+  only press and release fall back to release-only selection with no warning.
 - Saves are atomic (write temp + rename), preserve file mode, and never
   truncate the original on failure. Losing terminal focus auto-saves every
   named buffer with unsaved changes. Files changed by another program
